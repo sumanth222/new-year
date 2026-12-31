@@ -1,0 +1,298 @@
+
+<main class="site-shell">
+
+  <!-- FLOATING DECORATIONS -->
+  <div class="floating-decorations" aria-hidden="true">
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✿</span>
+    <span>♡</span>
+    <span>✦</span>
+  </div>
+
+  <!-- ACT 1: MIDNIGHT GATE -->
+  @if (stage === 'welcome') {
+    <section class="welcome-screen">
+
+      <div class="top-label">
+        <span class="pulse-dot"></span>
+        A LITTLE NEW YEAR SURPRISE
+      </div>
+
+      <div class="welcome-content">
+
+        <div class="mini-stamp">MADE WITH ♥ JUST FOR YOU</div>
+
+        <p class="eyebrow">Before we begin...</p>
+
+        <h1>
+          Is it<br />
+          <span class="highlight">12 o'clock</span>
+          <span class="question-mark">?</span>
+        </h1>
+
+        <p class="subtitle">
+          I have something waiting for you.<br />
+          But there's just one tiny rule.
+        </p>
+
+        <div class="clock-illustration">
+          <span class="clock-emoji">🕛</span>
+          <span class="sparkle sparkle-one">✦</span>
+          <span class="sparkle sparkle-two">✧</span>
+        </div>
+
+        <div class="button-area">
+          <button class="yes-button" (click)="onYes()">
+            YES, IT IS! <span>→</span>
+          </button>
+
+          <button class="no-button" (click)="onNotYet()">
+            Not yet...
+          </button>
+        </div>
+
+        @if (response) {
+          <div class="response-message" role="status">
+            <span>💌</span>
+            {{ response }}
+          </div>
+        }
+
+        <p class="bottom-whisper">
+          No cheating. The clock knows. 👀
+        </p>
+
+      </div>
+
+      <div class="footer-decoration">
+        <span>31 DECEMBER</span>
+        <span>•</span>
+        <span>ONE LAST PAGE OF THIS YEAR</span>
+      </div>
+
+    </section>
+  }
+
+  <!-- ACT 2: THE LETTER -->
+  @if (stage === 'letter') {
+
+    <section class="letter-screen">
+
+      <div class="letter-header">
+        <span>✦ A NOTE FOR YOU ✦</span>
+        <span>2027 EDITION</span>
+      </div>
+
+      <section class="hero-section">
+        <div class="hero-heart">♡</div>
+
+        <p class="eyebrow">And just like that...</p>
+
+        <h1>
+          Another year,<br />
+          <span class="highlight">with you.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          {{ messages.greeting }}
+        </p>
+
+        <div class="hero-divider">✧ &nbsp; ♥ &nbsp; ✧</div>
+
+        <p class="intro-text">
+          {{ messages.introduction }}
+        </p>
+
+        <div class="scroll-hint">
+          KEEP SCROLLING
+          <span>↓</span>
+        </div>
+      </section>
+
+      <!-- THANK YOU LETTER -->
+      <section class="thank-you-section">
+
+        <div class="section-number">01 / A LITTLE GRATITUDE</div>
+
+        <div class="letter-card">
+          <div class="card-tape"></div>
+
+          <span class="letter-icon">💌</span>
+
+          <h2>First things first,<br />thank you.</h2>
+
+          <p class="letter-main">
+            {{ messages.thankYou }}
+          </p>
+
+          <p class="editable-message">
+            {{ messages.paragraph }}
+          </p>
+
+          <div class="handwritten">You make life a little lovelier. ♡</div>
+        </div>
+
+      </section>
+
+
+<!-- PHOTO MEMORIES -->
+<section class="photo-section">
+
+  <div class="section-number">02 / OUR LITTLE PHOTO ALBUM</div>
+
+  <div class="photo-heading">
+    <p class="eyebrow">A few captured moments</p>
+
+    <h2>
+      Little pieces of<br />
+      <span class="highlight">us.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      If I could pause time, I'd probably choose these moments.
+    </p>
+  </div>
+
+  <div class="photo-gallery">
+
+    @for (photo of photos; track photo.src; let i = $index) {
+      <article class="polaroid" [class]="'polaroid polaroid-' + (i + 1)">
+
+        <div class="photo-frame">
+          <img
+            [src]="photo.src"
+            [alt]="photo.alt"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="photo-caption">
+          {{ photo.caption }}
+        </div>
+
+        <span class="photo-sparkle">
+          {{ photo.decoration }}
+        </span>
+
+      </article>
+    }
+
+  </div>
+
+  <p class="gallery-footer">
+    <span>♡</span>
+    A collection of moments I'd live a thousand times again.
+    <span>♡</span>
+  </p>
+
+</section>
+
+
+      <!-- MEMORIES -->
+      <section class="memories-section">
+
+        <div class="section-number">02 / LITTLE TIME CAPSULE</div>
+
+        <h2>
+          Some moments<br />
+          deserve a <span class="highlight">forever.</span>
+        </h2>
+
+        <p class="section-subtitle">
+          Three little notes. Open them one by one.
+        </p>
+
+        <div class="memory-grid">
+
+          <article class="memory-card pink-card">
+            <span class="memory-number">NOTE NO. 01</span>
+            <span class="memory-icon">🌷</span>
+
+            <h3>A favourite moment</h3>
+
+            @if (!openedNotes[0]) {
+              <button (click)="toggleNote(0)">Open this note ↗</button>
+            } @else {
+              <p>{{ messages.memory1 }}</p>
+              <button (click)="toggleNote(0)">Close note ↑</button>
+            }
+          </article>
+
+          <article class="memory-card yellow-card">
+            <span class="memory-number">NOTE NO. 02</span>
+            <span class="memory-icon">☀️</span>
+
+            <h3>A silly little thing</h3>
+
+            @if (!openedNotes[1]) {
+              <button (click)="toggleNote(1)">Open this note ↗</button>
+            } @else {
+              <p>{{ messages.memory2 }}</p>
+              <button (click)="toggleNote(1)">Close note ↑</button>
+            }
+          </article>
+
+          <article class="memory-card lavender-card">
+            <span class="memory-number">NOTE NO. 03</span>
+            <span class="memory-icon">🦋</span>
+
+            <h3>Something I cherish</h3>
+
+            @if (!openedNotes[2]) {
+              <button (click)="toggleNote(2)">Open this note ↗</button>
+            } @else {
+              <p>{{ messages.memory3 }}</p>
+              <button (click)="toggleNote(2)">Close note ↑</button>
+            }
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- FINAL MESSAGE -->
+      <section class="final-section">
+
+        <div class="final-stars">✦ ✧ ✦</div>
+
+        <p class="eyebrow">03 / A NEW CHAPTER</p>
+
+        <h2>{{ messages.finalTitle }}</h2>
+
+        <p class="final-message">
+          {{ messages.finalMessage }}
+        </p>
+
+        <button class="secret-button" (click)="revealSecret()">
+          {{ showSecret ? 'Hide my little secret ♡' : 'One last thing... 💗' }}
+        </button>
+
+        @if (showSecret) {
+          <div class="secret-message">
+            <span>♡</span>
+            <p>I'm so proud of you going to the gym, it is not easy but you are doing amazing! Honestly, I take you as my inspiration sometimes when I don't feel like going to the gym 💕 (Very sexy body btw, nade kada antha hehe)</p>
+            <span>♡</span>
+          </div>
+        }
+
+        <div class="signature">
+          {{ messages.signature }}
+        </div>
+
+        <div class="final-footer">
+          <span>MADE FOR VARU ✨</span>
+          <span>WITH LOVE, SUMU ♡</span>
+        </div>
+
+      </section>
+
+      <button class="back-to-top" (click)="restart()">
+        ↑ Back to the beginning
+      </button>
+
+    </section>
+  }
+
+</main>
