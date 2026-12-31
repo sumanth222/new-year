@@ -74,10 +74,10 @@ photos = [
 
   onYes(): void {
     
-    // if (Date.now() < this.newYear.getTime()) {
-    //   this.response = this.getFunnyMessage();
-    //   return;
-    // }
+    if (Date.now() < this.newYear.getTime()) {
+      this.response = this.getFunnyMessage();
+      return;
+    }
 
     this.response = '';
     this.stage = 'letter';
